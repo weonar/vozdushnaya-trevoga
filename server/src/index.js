@@ -50,6 +50,7 @@ export class Room extends DurableObject {
     if (typeof m !== 'string') return;
     const a = ws.deserializeAttachment() || {};
     if (a.host) {
+      if (m === '0\tbye') { this.kick(LEFT); return this.ctx.storage.deleteAll(); }
       const i = m.indexOf('\t'); if (i < 1 || m.length > MAX_HOST) return;
       const g = this.guest(m.slice(0, i)), t = m.slice(i + 1); if (!g) return;
       if (t === 'X') g.close(1000, 'bye'); else g.send(t);
